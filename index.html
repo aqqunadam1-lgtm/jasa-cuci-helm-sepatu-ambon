@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetaBersih Ambon — Cuci Helm & Sepatu Higienis Kota Ambon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        // Konfigurasi tema dan warna khusus nuansa pesisir & rempah Kota Ambon
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ambon: {
+                            teal: '#0f766e',      // Biru Tosca Teluk Ambon
+                            deep: '#115e59',
+                            dark: '#042f2e',
+                            coral: '#ea580c',     // Aksen Oranye Hangat
+                            sand: '#fefce8',      // Hangat & Bersih
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pola latar belakang halus untuk bagian hero */
+        .hero-grid {
+            background-color: #042f2e;
+            background-image:
+                radial-gradient(rgba(45, 212, 191, 0.14) 1.5px, transparent 1.5px),
+                radial-gradient(rgba(251, 146, 60, 0.1) 1.5px, #042f2e 1.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        /* Animasi smooth accordion FAQ */
+        details[open] summary .faq-chevron {
+            transform: rotate(180deg);
+        }
+        .faq-chevron {
+            transition: transform 0.25s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-950">
+
+    <!-- ===================================================================== -->
+    <!-- KONFIGURASI UTAMA BETABERSIH AMBON                                    -->
+    <!-- ===================================================================== -->
+    <script>
+        const ADMIN_CONFIG = {
+            brand: "BetaBersih Ambon",
+            tagline: "Cuci Helm & Sepatu Kota Ambon",
+            waIntl: "6281537601478",       // Format internasional WhatsApp (081537601478)
+            waDisplay: "081537601478",
+            jamBuka: "Senin – Minggu: 08.00 – 21.00 WIT",
+            areaLayanan: "Wainitu, Mardika, Batu Meja, Passo, Poka/Rumah Tiga, Tantui, Karang Panjang"
+        };
+
+        // Harga satuan layanan (dalam Rupiah)
+        const HARGA_LAYANAN = {
+            helmReguler: 20000,
+            helmDeep: 32000,
+            sepatuFast: 25000,
+            sepatuDeep: 40000,
+            bundling: 42000 // Paket Bundling Hemat Helm + Sepatu
+        };
+
+        // Tarif antar-jemput (pick-up & delivery) berdasarkan area Kota Ambon
+        const TARIF_AREA = {
+            "Wainitu": { label: "Wainitu (Gratis Antar-Jemput)", ongkir: 0 },
+            "Batu Meja": { label: "Batu Meja (Gratis Antar-Jemput)", ongkir: 0 },
+            "Karang Panjang": { label: "Karang Panjang (Gratis Antar-Jemput)", ongkir: 0 },
+            "Mardika": { label: "Mardika (+ Rp 5.000 PP)", ongkir: 5000 },
+            "Tantui": { label: "Tantui (+ Rp 5.000 PP)", ongkir: 5000 },
+            "Poka / Rumah Tiga": { label: "Poka / Rumah Tiga (+ Rp 10.000 PP)", ongkir: 10000 },
+            "Passo": { label: "Passo (+ Rp 12.000 PP)", ongkir: 12000 }
+        };
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- 1. NAVIGASI ATAS                                                      -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-teal-700 via-teal-600 to-orange-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-sparkles text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">
+                                Beta<span class="text-teal-700">Bersih</span>
+                            </span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-300">
+                                Ambon
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 hidden sm:block">Cuci Helm &amp; Sepatu Kota Ambon</p>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#layanan-harga" class="hover:text-teal-700 transition-colors">Layanan &amp; Harga</a>
+                    <a href="#alur-antar-jemput" class="hover:text-teal-700 transition-colors">Alur &amp; Antar-Jemput</a>
+                    <a href="#faq" class="hover:text-teal-700 transition-colors">FAQ</a>
+                    <a href="#booking" class="hover:text-teal-700 transition-colors">Booking</a>
+                </nav>
+
+                <!-- Tombol Chat WA Admin & Mobile Trigger -->
+                <div class="flex items-center gap-2.5">
+                    <a href="https://wa.me/6281537601478?text=Halo%20Admin%20BetaBersih%20Ambon%2C%20saya%20ingin%20bertanya%20info%20cuci%20helm%20%2F%20sepatu."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 active:scale-95 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2.5 rounded-xl shadow-sm transition-all">
+                        <i class="fa-brands fa-whatsapp text-base sm:text-lg text-emerald-300"></i>
+                        <span>Chat WA Admin</span>
+                    </a>
+
+                    <button id="mobile-menu-toggle" type="button" aria-label="Buka Menu Navigasi"
+                            class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#layanan-harga" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Layanan &amp; Harga</a>
+            <a href="#alur-antar-jemput" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Alur &amp; Antar-Jemput</a>
+            <a href="#faq" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">FAQ</a>
+            <a href="#booking" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Form Booking Instan</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. BAGIAN HERO                                                        -->
+    <!-- ===================================================================== -->
+    <section class="hero-grid relative overflow-hidden text-white pt-12 pb-16 sm:pt-16 sm:pb-24">
+        <!-- Aksen cahaya lembut -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-teal-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Konten Utama Hero -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-teal-300/30 rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium text-teal-200">
+                        <i class="fa-solid fa-cloud-rain text-amber-300"></i>
+                        <span>Bebas Bau Apek &amp; Jamur di Cuaca Pesisir / Hujan Ambon</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-tight tracking-tight">
+                        Cuci Helm &amp; Sepatu Bersih Higienis di <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-emerald-200 to-amber-300">Kota Ambon</span>
+                    </h1>
+
+                    <p class="text-teal-100/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>BetaBersih Ambon</strong> merawat helm dan sepatu kesayangan ale dengan formula pembersih khusus dan antibakteri. Udara lembap pesisir dan hujan mendadak di Ambon sering bikin busa helm dan sepatu berjamur atau bau tidak sedap — katong bantu bersihkan tuntas, siap antar-jemput ke rumah atau kantor!
+                    </p>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="https://wa.me/6281537601478?text=Halo%20Admin%20BetaBersih%20Ambon%2C%20saya%20mau%20booking%20cuci%20helm%20%2F%20sepatu."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-orange-950/40 transition-all active:scale-95 text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Booking via WhatsApp Admin</span>
+                        </a>
+
+                        <a href="#layanan-harga"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-bold px-7 py-4 rounded-2xl transition-all active:scale-95 text-base">
+                            <span>Lihat Daftar Harga</span>
+                            <i class="fa-solid fa-arrow-down text-sm text-teal-200"></i>
+                        </a>
+                    </div>
+
+                    <!-- Highlight 3 Keunggulan Utama -->
+                    <div class="grid sm:grid-cols-3 gap-4 pt-6 border-t border-teal-800/80 text-left">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                            <div class="flex items-center gap-2.5 text-amber-300 font-bold text-sm mb-1">
+                                <i class="fa-solid fa-truck-pickup"></i>
+                                <span>Gratis Antar-Jemput</span>
+                            </div>
+                            <p class="text-xs text-teal-100/80 leading-relaxed">Area tertentu (Wainitu, Batu Meja, Karang Panjang) &amp; jemput ke rumah/kantor.</p>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                            <div class="flex items-center gap-2.5 text-teal-300 font-bold text-sm mb-1">
+                                <i class="fa-solid fa-shield-virus"></i>
+                                <span>Deep Clean &amp; Antibakteri</span>
+                            </div>
+                            <p class="text-xs text-teal-100/80 leading-relaxed">Angkat noda membandel, keringat, dan spora jamur tanpa merusak bahan.</p>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                            <div class="flex items-center gap-2.5 text-emerald-300 font-bold text-sm mb-1">
+                                <i class="fa-solid fa-clock-check"></i>
+                                <span>Pengerjaan Tepat Waktu</span>
+                            </div>
+                            <p class="text-xs text-teal-100/80 leading-relaxed">Estimasi waktu jelas dan pengeringan terkontrol agar aman dipakai kembali.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Ringkasan Cepat di Sisi Kanan Hero -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-teal-100">
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Layanan Andalan Ambon</span>
+                                <h2 class="font-display font-bold text-xl text-slate-900 mt-0.5">Kembali Wangi &amp; Nyaman</h2>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-helmet-safety"></i>
+                            </div>
+                        </div>
+
+                        <div class="divide-y divide-slate-100 my-2 text-sm">
+                            <div class="py-3.5 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-slate-900">Cuci Helm Reguler</p>
+                                    <p class="text-xs text-slate-500">Est. 1 Hari • Busa &amp; Shell Bersih</p>
+                                </div>
+                                <span class="font-display font-extrabold text-teal-700 text-base">Rp 20.000</span>
+                            </div>
+
+                            <div class="py-3.5 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-slate-900">Cuci Sepatu Fast Clean</p>
+                                    <p class="text-xs text-slate-500">Est. 1 Hari • Midsole &amp; Upper Kilap</p>
+                                </div>
+                                <span class="font-display font-extrabold text-teal-700 text-base">Rp 25.000</span>
+                            </div>
+
+                            <div class="py-3.5 flex items-center justify-between bg-amber-50/70 -mx-3 px-3 rounded-xl">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">Hemat</span>
+                                    <p class="font-bold text-slate-900 mt-0.5">Bundling Helm + Sepatu</p>
+                                    <p class="text-xs text-slate-500">Est. 1–2 Hari • Paket Lengkap</p>
+                                </div>
+                                <span class="font-display font-extrabold text-orange-600 text-lg">Rp 42.000</span>
+                            </div>
+                        </div>
+
+                        <a href="#booking" class="mt-4 w-full py-3.5 px-5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Hitung Estimasi &amp; Booking Sekarang</span>
+                        </a>
+
+                        <p class="text-[11px] text-center text-slate-500 mt-3">
+                            Admin WA: <strong class="text-slate-700">081537601478</strong> • Melayani Wainitu s/d Passo &amp; Poka
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. KATALOG LAYANAN & PAKET HARGA                                      -->
+    <!-- ===================================================================== -->
+    <section id="layanan-harga" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-teal-700 bg-teal-100 px-3.5 py-1 rounded-full mb-3">
+                Katalog Layanan &amp; Paket Harga
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+                Pilihan Perawatan Helm &amp; Sepatu
+            </h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Pilih paket sesuai kebutuhan kondisi helm atau sepatu ale. Klik tombol pesan untuk langsung mengirim detail paket ke WhatsApp Admin.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Paket 1: Cuci Helm Reguler -->
+            <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1 text-teal-700"></i>Est. 1 Hari (24 Jam)
+                        </span>
+                    </div>
+
+                    <h3 class="font-display font-bold text-xl text-slate-900">Cuci Helm Reguler</h3>
+                    <p class="text-2xl font-display font-extrabold text-teal-700 mt-1 mb-4">
+                        Rp 20.000 <span class="text-xs font-normal text-slate-500">/ helm</span>
+                    </p>
+
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Pembersihan rutin bagian luar (shell), visor, dan penyegaran bagian dalam helm untuk pemakaian harian di Ambon.
+                    </p>
+
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                            <span>Pembersihan shell luar &amp; kaca visor bebas baret</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                            <span>Pencucian busa &amp; penghilang bau keringat ringan</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                            <span>Parfum segar &amp; pengeringan aman</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="button" onclick="pesanPaketLangsung('Cuci Helm Reguler', 20000, 'Est. 1 Hari')"
+                        class="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Pesan Paket Ini</span>
+                </button>
+            </div>
+
+            <!-- Paket 2: Cuci Helm Deep Clean + Visor/Busa Antibakteri -->
+            <div class="bg-white rounded-3xl p-7 border-2 border-teal-600/40 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-700 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-spray-can-sparkles"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1"></i>Est. 1–2 Hari
+                        </span>
+                    </div>
+
+                    <h3 class="font-display font-bold text-xl text-slate-900">Cuci Helm Deep Clean + Visor/Busa Antibakteri</h3>
+                    <p class="text-2xl font-display font-extrabold text-teal-700 mt-1 mb-4">
+                        Rp 32.000 <span class="text-xs font-normal text-slate-500">/ helm</span>
+                    </p>
+
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Perawatan menyeluruh hingga ke sela busa dan ventilasi, cocok untuk helm yang lembap terkena hujan atau mulai berjamur.
+                    </p>
+
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                            <span>Bongkar pasang padding/busa &amp; pembersihan mendalam</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                            <span>Cairan antibakteri &amp; anti-jamur khusus helm</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-teal-600 mt-1"></i>
+                            <span>Detailing visor, rachet &amp; waxing body helm</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="button" onclick="pesanPaketLangsung('Cuci Helm Deep Clean + Visor/Busa Antibakteri', 32000, 'Est. 1–2 Hari')"
+                        class="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Pesan Paket Ini</span>
+                </button>
+            </div>
+
+            <!-- Paket 3: Cuci Sepatu Fast Clean -->
+            <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-shoe-prints"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1 text-orange-600"></i>Est. 1 Hari (24 Jam)
+                        </span>
+                    </div>
+
+                    <h3 class="font-display font-bold text-xl text-slate-900">Cuci Sepatu Fast Clean</h3>
+                    <p class="text-2xl font-display font-extrabold text-orange-600 mt-1 mb-4">
+                        Rp 25.000 <span class="text-xs font-normal text-slate-500">/ pasang</span>
+                    </p>
+
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Bersihkan cepat bagian midsole, outsole, dan upper sepatu yang terkena debu jalanan atau cipratan lumpur ringan.
+                    </p>
+
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-orange-600 mt-1"></i>
+                            <span>Pembersihan midsole, pinggiran sol &amp; tali sepatu</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-orange-600 mt-1"></i>
+                            <span>Lap bersih bagian upper tanpa merendam berlebihan</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-orange-600 mt-1"></i>
+                            <span>Cocok untuk sneakers harian, kuliah &amp; kerja</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="button" onclick="pesanPaketLangsung('Cuci Sepatu Fast Clean', 25000, 'Est. 1 Hari')"
+                        class="w-full py-3 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Pesan Paket Ini</span>
+                </button>
+            </div>
+
+            <!-- Paket 4: Cuci Sepatu Deep Clean + Unyellowing/Kain/Suede -->
+            <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1 text-amber-700"></i>Est. 2–3 Hari
+                        </span>
+                    </div>
+
+                    <h3 class="font-display font-bold text-xl text-slate-900">Cuci Sepatu Deep Clean + Unyellowing / Kain / Suede</h3>
+                    <p class="text-2xl font-display font-extrabold text-amber-700 mt-1 mb-4">
+                        Rp 40.000 <span class="text-xs font-normal text-slate-500">/ pasang</span>
+                    </p>
+
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Perawatan detail seluruh bagian sepatu termasuk insole dan tali, dengan perlakuan khusus untuk bahan kain, suede, atau midsole menguning (unyellowing).
+                    </p>
+
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                            <span>Deep clean upper, midsole, insole &amp; tali sepatu</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                            <span>Penanganan khusus bahan kain / suede / unyellowing</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-amber-600 mt-1"></i>
+                            <span>Antibakteri penghilang bau &amp; jamur</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="button" onclick="pesanPaketLangsung('Cuci Sepatu Deep Clean + Unyellowing/Kain/Suede', 40000, 'Est. 2–3 Hari')"
+                        class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Pesan Paket Ini</span>
+                </button>
+            </div>
+
+            <!-- Paket 5: Paket Bundling Hemat Helm + Sepatu -->
+            <div class="md:col-span-2 lg:col-span-2 bg-gradient-to-br from-teal-900 via-teal-800 to-slate-900 text-white rounded-3xl p-7 sm:p-8 shadow-lg flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-amber-400/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-3.5 py-1 rounded-full">
+                            <i class="fa-solid fa-star"></i> Paket Bundling Hemat
+                        </span>
+                        <span class="text-xs font-semibold text-teal-200 bg-white/10 px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1"></i>Est. 1–2 Hari
+                        </span>
+                    </div>
+
+                    <div class="grid sm:grid-cols-12 gap-6 items-center">
+                        <div class="sm:col-span-7 space-y-3">
+                            <h3 class="font-display font-extrabold text-2xl text-white">
+                                Paket Bundling Hemat Helm + Sepatu
+                            </h3>
+                            <p class="text-sm text-teal-100/90 leading-relaxed">
+                                Lebih hemat untuk perawatan sekaligus 1 helm dan 1 pasang sepatu. Pas untuk ale yang ingin perlengkapan berkendara dan jalan kaki kembali bersih maksimal.
+                            </p>
+                            <ul class="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm text-teal-50 pt-1">
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-amber-300"></i>
+                                    <span>1x Cuci Helm bersih &amp; wangi</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-amber-300"></i>
+                                    <span>1x Cuci Sepatu tuntas &amp; rapi</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-amber-300"></i>
+                                    <span>Formula antibakteri &amp; anti-bau</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-amber-300"></i>
+                                    <span>Bisa dijemput &amp; diantar ke lokasi</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="sm:col-span-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center sm:text-left">
+                            <p class="text-xs text-teal-200 uppercase tracking-wider font-semibold">Harga Paket Bundling</p>
+                            <p class="font-display font-extrabold text-3xl sm:text-4xl text-amber-300 mt-1">Rp 42.000</p>
+                            <p class="text-xs text-teal-200/80 mt-1 mb-4">Hemat dibanding ambil terpisah</p>
+
+                            <button type="button" onclick="pesanPaketLangsung('Paket Bundling Hemat Helm + Sepatu', 42000, 'Est. 1–2 Hari')"
+                                    class="w-full py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2 shadow">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Pesan Paket Ini</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FORM BOOKING INTERAKTIF (KALKULATOR OTOMATIS + KIRIM WA)          -->
+    <!-- ===================================================================== -->
+    <section id="booking" class="py-16 sm:py-24 bg-teal-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-white/10 px-3.5 py-1 rounded-full mb-3">
+                    Form Booking Interaktif
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl">
+                    Hitung Estimasi &amp; Booking via WhatsApp
+                </h2>
+                <p class="text-teal-200/85 mt-3 text-sm sm:text-base">
+                    Atur jumlah helm, jumlah sepatu, opsi antar-jemput, dan area di Kota Ambon. Total estimasi biaya langsung terhitung otomatis.
+                </p>
+            </div>
+
+            <div class="bg-white text-slate-800 rounded-3xl shadow-2xl overflow-hidden grid lg:grid-cols-12">
+                <!-- Kolom Kiri: Input Item, Antar-Jemput & Area Ambon -->
+                <form id="booking-form" onsubmit="kirimBookingWhatsApp(event)" class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Nama Ale *
+                            </label>
+                            <input type="text" id="customer-name" required placeholder="Contoh: Bung Edo / Usi Maya"
+                                   class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none">
+                        </div>
+
+                        <div>
+                            <label for="customer-area" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Area Kota Ambon *
+                            </label>
+                            <select id="customer-area" onchange="hitungTotalBooking()"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none">
+                                <option value="Wainitu">Wainitu (Gratis Antar-Jemput)</option>
+                                <option value="Batu Meja">Batu Meja (Gratis Antar-Jemput)</option>
+                                <option value="Karang Panjang">Karang Panjang (Gratis Antar-Jemput)</option>
+                                <option value="Mardika">Mardika (+ Rp 5.000 PP)</option>
+                                <option value="Tantui">Tantui (+ Rp 5.000 PP)</option>
+                                <option value="Poka / Rumah Tiga">Poka / Rumah Tiga (+ Rp 10.000 PP)</option>
+                                <option value="Passo">Passo (+ Rp 12.000 PP)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Jumlah Item -->
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                            Pilih Jumlah Item Layanan
+                        </p>
+
+                        <!-- Helm Reguler -->
+                        <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
+                            <div>
+                                <p class="font-bold text-sm text-slate-900">Cuci Helm Reguler</p>
+                                <p class="text-xs text-slate-500">Rp 20.000 / helm</p>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="ubahJumlah('qty-helm-reguler', -1)" aria-label="Kurangi Helm Reguler"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">-</button>
+                                <input type="number" id="qty-helm-reguler" min="0" max="20" value="1" onchange="hitungTotalBooking()"
+                                       class="w-12 text-center font-bold text-sm rounded-lg border border-slate-300 py-1.5">
+                                <button type="button" onclick="ubahJumlah('qty-helm-reguler', 1)" aria-label="Tambah Helm Reguler"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Helm Deep Clean -->
+                        <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
+                            <div>
+                                <p class="font-bold text-sm text-slate-900">Cuci Helm Deep Clean + Antibakteri</p>
+                                <p class="text-xs text-slate-500">Rp 32.000 / helm</p>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="ubahJumlah('qty-helm-deep', -1)" aria-label="Kurangi Helm Deep Clean"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">-</button>
+                                <input type="number" id="qty-helm-deep" min="0" max="20" value="0" onchange="hitungTotalBooking()"
+                                       class="w-12 text-center font-bold text-sm rounded-lg border border-slate-300 py-1.5">
+                                <button type="button" onclick="ubahJumlah('qty-helm-deep', 1)" aria-label="Tambah Helm Deep Clean"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Sepatu Fast Clean -->
+                        <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
+                            <div>
+                                <p class="font-bold text-sm text-slate-900">Cuci Sepatu Fast Clean</p>
+                                <p class="text-xs text-slate-500">Rp 25.000 / pasang</p>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="ubahJumlah('qty-sepatu-fast', -1)" aria-label="Kurangi Sepatu Fast Clean"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">-</button>
+                                <input type="number" id="qty-sepatu-fast" min="0" max="20" value="0" onchange="hitungTotalBooking()"
+                                       class="w-12 text-center font-bold text-sm rounded-lg border border-slate-300 py-1.5">
+                                <button type="button" onclick="ubahJumlah('qty-sepatu-fast', 1)" aria-label="Tambah Sepatu Fast Clean"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Sepatu Deep Clean -->
+                        <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
+                            <div>
+                                <p class="font-bold text-sm text-slate-900">Cuci Sepatu Deep Clean + Unyellowing/Kain/Suede</p>
+                                <p class="text-xs text-slate-500">Rp 40.000 / pasang</p>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="ubahJumlah('qty-sepatu-deep', -1)" aria-label="Kurangi Sepatu Deep Clean"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">-</button>
+                                <input type="number" id="qty-sepatu-deep" min="0" max="20" value="0" onchange="hitungTotalBooking()"
+                                       class="w-12 text-center font-bold text-sm rounded-lg border border-slate-300 py-1.5">
+                                <button type="button" onclick="ubahJumlah('qty-sepatu-deep', 1)" aria-label="Tambah Sepatu Deep Clean"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Bundling Helm + Sepatu -->
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-sm text-teal-900">Paket Bundling Hemat (1 Helm + 1 Sepatu)</p>
+                                <p class="text-xs text-slate-500">Rp 42.000 / paket</p>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="ubahJumlah('qty-bundling', -1)" aria-label="Kurangi Paket Bundling"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">-</button>
+                                <input type="number" id="qty-bundling" min="0" max="20" value="0" onchange="hitungTotalBooking()"
+                                       class="w-12 text-center font-bold text-sm rounded-lg border border-slate-300 py-1.5">
+                                <button type="button" onclick="ubahJumlah('qty-bundling', 1)" aria-label="Tambah Paket Bundling"
+                                        class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold text-slate-700 cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Opsi Antar-Jemput -->
+                    <div>
+                        <label for="delivery-option" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Opsi Antar-Jemput (Pick-Up &amp; Delivery)
+                        </label>
+                        <select id="delivery-option" onchange="hitungTotalBooking()"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none">
+                            <option value="antar-jemput">Antar-Jemput (Pick-Up &amp; Delivery ke Rumah/Kantor)</option>
+                            <option value="dropoff">Drop-off / Ambil Sendiri ke Workshop (Ongkir Rp 0)</option>
+                        </select>
+                    </div>
+
+                    <!-- Alamat & Catatan -->
+                    <div>
+                        <label for="customer-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Alamat / Patokan Lokasi &amp; Catatan Tambahan
+                        </label>
+                        <textarea id="customer-notes" rows="2" placeholder="Contoh: Jl. Rijali / Belakang Gereja Wainitu, helm full face hitam & sepatu suede..."
+                                  class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none"></textarea>
+                    </div>
+
+                    <!-- Tombol Kirim WA & Salin Ringkasan -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                        <button type="submit"
+                                class="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-700 to-teal-600 hover:from-teal-800 hover:to-teal-700 text-white font-bold text-sm sm:text-base shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-xl text-emerald-300"></i>
+                            <span>Kirim Booking ke WA Admin (081537601478)</span>
+                        </button>
+
+                        <button type="button" onclick="salinRingkasanPesanan()"
+                                class="py-4 px-5 rounded-2xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Salin Ringkasan</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Kolom Kanan: Rincian Estimasi Biaya Real-Time -->
+                <div class="lg:col-span-5 bg-slate-50 border-t lg:border-t-0 lg:border-l border-slate-200 p-6 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-display font-bold text-lg text-slate-900">Ringkasan Estimasi Biaya</h3>
+                            <span class="text-xs font-semibold text-teal-700 bg-teal-100 px-2.5 py-1 rounded-full">Otomatis</span>
+                        </div>
+
+                        <div id="rincian-item-list" class="space-y-2.5 text-sm text-slate-700 border-b border-slate-200 pb-4">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+
+                        <div class="space-y-2.5 py-4 border-b border-slate-200 text-sm">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Subtotal Layanan</span>
+                                <span id="subtotal-layanan" class="font-semibold text-slate-900">Rp 20.000</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>Antar-Jemput (<span id="label-area-ongkir">Wainitu</span>)</span>
+                                <span id="biaya-ongkir" class="font-semibold text-emerald-700">Gratis</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex items-baseline justify-between">
+                            <span class="font-display font-bold text-base text-slate-900">Estimasi Total</span>
+                            <span id="total-estimasi" class="font-display font-extrabold text-3xl text-teal-700">Rp 20.000</span>
+                        </div>
+
+                        <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                            *Estimasi biaya bersifat acuan awal. Admin BetaBersih Ambon (<strong>081537601478</strong>) akan mengonfirmasi kembali setelah melihat kondisi item.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-950 space-y-1">
+                        <p class="font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-info text-amber-600"></i> Info Antar-Jemput Kota Ambon
+                        </p>
+                        <p class="text-amber-900/85 leading-relaxed">
+                            Gratis antar-jemput di area Wainitu, Batu Meja &amp; Karang Panjang. Area Mardika, Tantui, Poka/Rumah Tiga &amp; Passo dikenakan tarif antar-jemput ringan sesuai zona.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. ALUR LAYANAN & FAQ                                                 -->
+    <!-- ===================================================================== -->
+    <section id="alur-antar-jemput" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Bagian Alur 4 Langkah -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-teal-700 bg-teal-100 px-3.5 py-1 rounded-full mb-3">
+                Alur Layanan
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+                Proses Bersih &amp; Rapi 4 Tahap
+            </h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Dirancang agar helm dan sepatu ale tetap aman, higienis, dan siap dipakai kembali tanpa repot.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+            <!-- Tahap 1 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                <div class="w-11 h-11 rounded-2xl bg-teal-700 text-white font-display font-extrabold text-lg flex items-center justify-center mb-4">
+                    1
+                </div>
+                <h3 class="font-display font-bold text-base text-slate-900 mb-2">
+                    Drop-off / Antar-Jemput
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Antar langsung ke tempat kami atau pakai layanan pick-up ke rumah, kos, maupun kantor di area Ambon.
+                </p>
+            </div>
+
+            <!-- Tahap 2 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                <div class="w-11 h-11 rounded-2xl bg-teal-600 text-white font-display font-extrabold text-lg flex items-center justify-center mb-4">
+                    2
+                </div>
+                <h3 class="font-display font-bold text-base text-slate-900 mb-2">
+                    Inspeksi &amp; Pembersihan
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Cek kondisi bahan, noda, dan jamur sebelum dibersihkan memakai pembersih khusus dan antibakteri.
+                </p>
+            </div>
+
+            <!-- Tahap 3 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                <div class="w-11 h-11 rounded-2xl bg-orange-600 text-white font-display font-extrabold text-lg flex items-center justify-center mb-4">
+                    3
+                </div>
+                <h3 class="font-display font-bold text-base text-slate-900 mb-2">
+                    Pengeringan &amp; QC
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Dikeringkan dengan kontrol suhu aman (bukan dijemur terik langsung yang merusak lem/busa) lalu dicek kualitasnya.
+                </p>
+            </div>
+
+            <!-- Tahap 4 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white font-display font-extrabold text-lg flex items-center justify-center mb-4">
+                    4
+                </div>
+                <h3 class="font-display font-bold text-base text-slate-900 mb-2">
+                    Pengantaran Kembali
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Helm dan sepatu yang sudah bersih wangi diantar kembali ke lokasi ale atau siap diambil di tempat.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bagian FAQ -->
+        <div id="faq" class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-100 px-3.5 py-1 rounded-full mb-3">
+                    FAQ Singkat
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                    Pertanyaan yang Sering Ditanyakan
+                </h2>
+            </div>
+
+            <div class="space-y-3.5">
+                <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm" open>
+                    <summary class="flex items-center justify-between gap-4 font-display font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Apakah aman untuk bahan helm &amp; sepatu seperti suede, kain, atau visor?</span>
+                        <i class="fa-solid fa-chevron-down faq-chevron text-teal-700 text-sm"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Aman. Kami menyesuaikan cairan pembersih dan teknik sikat/lap berdasarkan jenis material — mulai dari busa &amp; visor helm hingga sepatu berbahan kanvas, kain, maupun suede, serta menghindari panas berlebih yang dapat merusak lem atau tekstur bahan.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 font-display font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Berapa lama estimasi waktu pengerjaan cuci helm &amp; sepatu?</span>
+                        <i class="fa-solid fa-chevron-down faq-chevron text-teal-700 text-sm"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Untuk layanan Reguler dan Fast Clean estimasinya sekitar <strong>1 hari (24 jam)</strong>, sedangkan Deep Clean helm/sepatu, unyellowing, atau bahan khusus estimasinya sekitar <strong>1–3 hari</strong> tergantung antrean dan tingkat kekotoran.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 font-display font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Area mana saja di Kota Ambon yang dilayani antar-jemput?</span>
+                        <i class="fa-solid fa-chevron-down faq-chevron text-teal-700 text-sm"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Kami melayani area <strong>Wainitu, Mardika, Batu Meja, Passo, Poka/Rumah Tiga, Tantui, dan Karang Panjang</strong>. Area Wainitu, Batu Meja, dan Karang Panjang gratis antar-jemput, sedangkan area lainnya mengikuti tarif zona yang tertera di form booking.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 font-display font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Bagaimana cara booking cepat jika sedang hujan atau sibuk?</span>
+                        <i class="fa-solid fa-chevron-down faq-chevron text-teal-700 text-sm"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Ale bisa mengisi Form Booking di atas lalu klik tombol kirim ke WhatsApp Admin (<strong>081537601478</strong>), atau langsung klik tombol <strong>Chat WA Admin</strong> untuk jadwalkan penjemputan ke rumah atau kantor.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. FOOTER                                                             -->
+    <!-- ===================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <!-- Identitas Brand -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-orange-500 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-lg text-white">BetaBersih Ambon</p>
+                            <p class="text-xs text-slate-400">Cuci Helm &amp; Sepatu Kota Ambon</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Layanan cuci helm dan cuci sepatu higienis, anti-bau, dan anti-jamur dengan dukungan antar-jemput untuk warga Kota Ambon.
+                    </p>
+                </div>
+
+                <!-- Area Layanan & Jam Operasional -->
+                <div class="space-y-3 text-sm">
+                    <h3 class="font-display font-bold text-white text-base">Area Layanan &amp; Jam Operasional</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        <strong class="text-slate-200">Area Ambon:</strong> Wainitu, Mardika, Batu Meja, Passo, Poka/Rumah Tiga, Tantui, Karang Panjang.
+                    </p>
+                    <p class="text-slate-400">
+                        <strong class="text-slate-200">Jam Operasional:</strong> Senin – Minggu, 08.00 – 21.00 WIT
+                    </p>
+                </div>
+
+                <!-- Kontak WhatsApp Admin Utama -->
+                <div class="space-y-3 text-sm">
+                    <h3 class="font-display font-bold text-white text-base">Kontak WhatsApp Admin</h3>
+                    <p class="text-slate-400">Klik nomor di bawah ini untuk langsung terhubung ke Admin BetaBersih Ambon:</p>
+                    <a href="https://wa.me/6281537601478?text=Halo%20Admin%20BetaBersih%20Ambon%2C%20saya%20mau%20booking%20cuci%20helm%20%2F%20sepatu."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2.5 bg-teal-600 hover:bg-teal-500 text-white font-bold px-4 py-3 rounded-xl transition-colors">
+                        <i class="fa-brands fa-whatsapp text-xl text-emerald-200"></i>
+                        <span>081537601478</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>&copy; <span id="tahun-footer">2026</span> BetaBersih Ambon — Cuci Helm &amp; Sepatu Kota Ambon.</p>
+                <p>WhatsApp Admin: 081537601478</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifikasi Kecil -->
+    <div id="toast-notif" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-slate-700 items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-teks">Ringkasan disalin!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIVITAS & KALKULATOR BOOKING                        -->
+    <!-- ===================================================================== -->
+    <script>
+        // Format angka ke mata uang Rupiah Indonesia
+        function formatRupiah(angka) {
+            return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+        }
+
+        // Tampilkan notifikasi singkat tanpa alert()
+        function tampilkanToast(teks) {
+            const toast = document.getElementById('toast-notif');
+            const teksEl = document.getElementById('toast-teks');
+            teksEl.textContent = teks;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
+
+        // Tombol pesan langsung dari kartu katalog paket
+        function pesanPaketLangsung(namaPaket, harga, estimasi) {
+            const pesan =
+`Halo Admin *${ADMIN_CONFIG.brand}* (${ADMIN_CONFIG.waDisplay})! 👋
+Saya ingin memesan paket layanan berikut:
+
+• *Paket:* ${namaPaket}
+• *Harga Satuan:* ${formatRupiah(harga)}
+• *Estimasi Waktu:* ${estimasi}
+• *Area Ambon:* [Isi area: Wainitu / Mardika / Batu Meja / Passo / Poka-Rumah Tiga / Tantui / Karang Panjang]
+
+Mohon info jadwal drop-off atau antar-jemputnya. Terima kasih!`;
+
+            const url = `https://wa.me/${ADMIN_CONFIG.waIntl}?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Ubah jumlah item dengan tombol +/-
+        function ubahJumlah(inputId, delta) {
+            const input = document.getElementById(inputId);
+            const nilaiBaru = Math.max(0, Math.min(20, (parseInt(input.value, 10) || 0) + delta));
+            input.value = nilaiBaru;
+            hitungTotalBooking();
+        }
+
+        // Ambil data kalkulasi booking saat ini
+        function ambilDataKalkulasi() {
+            const qtyHelmReg = Math.max(0, parseInt(document.getElementById('qty-helm-reguler').value, 10) || 0);
+            const qtyHelmDeep = Math.max(0, parseInt(document.getElementById('qty-helm-deep').value, 10) || 0);
+            const qtySepatuFast = Math.max(0, parseInt(document.getElementById('qty-sepatu-fast').value, 10) || 0);
+            const qtySepatuDeep = Math.max(0, parseInt(document.getElementById('qty-sepatu-deep').value, 10) || 0);
+            const qtyBundling = Math.max(0, parseInt(document.getElementById('qty-bundling').value, 10) || 0);
+
+            const area = document.getElementById('customer-area').value;
+            const opsiDelivery = document.getElementById('delivery-option').value;
+
+            const items = [];
+            let subtotal = 0;
+
+            if (qtyHelmReg > 0) {
+                const sub = qtyHelmReg * HARGA_LAYANAN.helmReguler;
+                subtotal += sub;
+                items.push({ label: `Cuci Helm Reguler (${qtyHelmReg}x)`, harga: sub });
+            }
+            if (qtyHelmDeep > 0) {
+                const sub = qtyHelmDeep * HARGA_LAYANAN.helmDeep;
+                subtotal += sub;
+                items.push({ label: `Cuci Helm Deep Clean (${qtyHelmDeep}x)`, harga: sub });
+            }
+            if (qtySepatuFast > 0) {
+                const sub = qtySepatuFast * HARGA_LAYANAN.sepatuFast;
+                subtotal += sub;
+                items.push({ label: `Cuci Sepatu Fast Clean (${qtySepatuFast}x)`, harga: sub });
+            }
+            if (qtySepatuDeep > 0) {
+                const sub = qtySepatuDeep * HARGA_LAYANAN.sepatuDeep;
+                subtotal += sub;
+                items.push({ label: `Cuci Sepatu Deep Clean (${qtySepatuDeep}x)`, harga: sub });
+            }
+            if (qtyBundling > 0) {
+                const sub = qtyBundling * HARGA_LAYANAN.bundling;
+                subtotal += sub;
+                items.push({ label: `Bundling Helm + Sepatu (${qtyBundling}x)`, harga: sub });
+            }
+
+            // Ongkir antar-jemput hanya berlaku jika opsi antar-jemput dipilih dan ada minimal 1 item
+            const infoArea = TARIF_AREA[area] || { label: area, ongkir: 0 };
+            const ongkir = (opsiDelivery === 'antar-jemput' && items.length > 0) ? infoArea.ongkir : 0;
+            const total = subtotal + ongkir;
+
+            return {
+                items,
+                subtotal,
+                ongkir,
+                total,
+                area,
+                opsiDelivery
+            };
+        }
+
+        // Perbarui tampilan rincian dan total estimasi biaya secara otomatis
+        function hitungTotalBooking() {
+            const data = ambilDataKalkulasi();
+            const listEl = document.getElementById('rincian-item-list');
+
+            if (data.items.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3">Belum ada item dipilih. Tambahkan minimal 1 helm, sepatu, atau paket bundling.</p>`;
+            } else {
+                listEl.innerHTML = data.items.map(item => `
+                    <div class="flex justify-between items-center text-sm">
+                        <span>${item.label}</span>
+                        <span class="font-semibold text-slate-900">${formatRupiah(item.harga)}</span>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('subtotal-layanan').textContent = formatRupiah(data.subtotal);
+            document.getElementById('label-area-ongkir').textContent = data.opsiDelivery === 'dropoff' ? 'Drop-off' : data.area;
+
+            const ongkirEl = document.getElementById('biaya-ongkir');
+            if (data.opsiDelivery === 'dropoff') {
+                ongkirEl.textContent = 'Rp 0 (Drop-off)';
+                ongkirEl.className = 'font-semibold text-slate-700';
+            } else if (data.ongkir === 0) {
+                ongkirEl.textContent = 'Gratis';
+                ongkirEl.className = 'font-bold text-emerald-700';
+            } else {
+                ongkirEl.textContent = formatRupiah(data.ongkir);
+                ongkirEl.className = 'font-semibold text-slate-900';
+            }
+
+            document.getElementById('total-estimasi').textContent = formatRupiah(data.total);
+        }
+
+        // Susun teks ringkasan pesanan untuk WhatsApp maupun tombol salin
+        function susunPesanBooking() {
+            const nama = document.getElementById('customer-name').value.trim() || '[Nama Belum Diisi]';
+            const catatan = document.getElementById('customer-notes').value.trim() || '-';
+            const data = ambilDataKalkulasi();
+
+            const daftarItemTeks = data.items.length > 0
+                ? data.items.map(i => `  - ${i.label}: ${formatRupiah(i.harga)}`).join('\n')
+                : '  - [Belum memilih item]';
+
+            const statusDeliveryTeks = data.opsiDelivery === 'dropoff'
+                ? 'Drop-off / Ambil Sendiri (Rp 0)'
+                : `Antar-Jemput (${data.area}) — ${data.ongkir === 0 ? 'Gratis' : formatRupiah(data.ongkir)}`;
+
+            return (
+`Halo Admin *${ADMIN_CONFIG.brand}*! 👋
+Saya ingin booking layanan cuci helm & sepatu:
+
+• *Nama:* ${nama}
+• *Area Ambon:* ${data.area}
+• *Opsi Layanan:* ${statusDeliveryTeks}
+• *Item Dipilih:*
+${daftarItemTeks}
+• *Estimasi Total:* *${formatRupiah(data.total)}*
+• *Catatan / Lokasi:* ${catatan}
+
+Mohon konfirmasi jadwal penjemputan/pengerjaannya. Terima kasih!`
+            );
+        }
+
+        // Kirim booking ke WhatsApp Admin 6281537601478
+        function kirimBookingWhatsApp(event) {
+            event.preventDefault();
+            const data = ambilDataKalkulasi();
+            if (data.items.length === 0) {
+                tampilkanToast('Pilih minimal 1 item helm, sepatu, atau bundling terlebih dahulu.');
+                return;
+            }
+            const pesan = susunPesanBooking();
+            const waUrl = `https://wa.me/${ADMIN_CONFIG.waIntl}?text=${encodeURIComponent(pesan)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Salin ringkasan pesanan ke clipboard
+        function salinRingkasanPesanan() {
+            const teks = susunPesanBooking();
+            const temp = document.createElement('textarea');
+            temp.value = teks;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                tampilkanToast('Ringkasan pesanan berhasil disalin!');
+            } catch (err) {
+                tampilkanToast('Gagal menyalin otomatis, silakan salin manual.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        // Inisialisasi saat halaman siap
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('tahun-footer').textContent = new Date().getFullYear();
+            hitungTotalBooking();
+
+            const menuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        });
+    </script>
+</body>
+</html>
